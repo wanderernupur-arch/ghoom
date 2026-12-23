@@ -40,10 +40,12 @@ export function createUI(o) {
   const wh = $('whistle'); const wOn = e => { o.gesture(); o.whistle(true); if (e.pointerId !== undefined) wh.setPointerCapture(e.pointerId); }, wOff = () => o.whistle(false);
   wh.addEventListener('pointerdown', wOn); wh.addEventListener('pointerup', wOff); wh.addEventListener('pointercancel', wOff); wh.addEventListener('lostpointercapture', wOff);
   wh.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) wOn(e); }); wh.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') wOff(); });
-  const bSound = $('b-sound'), bAuto = $('b-auto'), bRain = $('b-rain'), cue = $('cue'); let woken = false;
+  const bSound = $('b-sound'), bAuto = $('b-auto'), bRain = $('b-rain'), cue = $('cue'), ask = $('ask-sound'); let woken = false, askT = 0;
+  /* a swipe is no press to a phone's browser, so a ride begun by one is silent: it is asked for a tap */
+  if (ask) ask.addEventListener('click', () => { o.gesture(); o.sound(true); });
   // a browser keeps sound shut until the page is pressed or a key is struck: until then the switch says so, and its first press only wakes it
   bSound.setAttribute('aria-pressed', false); bSound.querySelector('span').textContent = 'Tap for sound';
-  bSound.addEventListener('click', () => { const was = woken; o.gesture(); if (!was) return; const v = o.sound(); bSound.setAttribute('aria-pressed', v); bSound.querySelector('span').textContent = v ? 'Sound on' : 'Sound off'; });
+  bSound.addEventListener('click', () => { const was = woken; o.gesture(); if (!was) { o.sound(true); return; } const v = o.sound(); bSound.setAttribute('aria-pressed', v); bSound.querySelector('span').textContent = v ? 'Sound on' : 'Sound off'; });
   const WX = { auto: 'Hill weather', rain: 'Rain', dry: 'Dry' };
   if (bRain) { const showWx = m => { bRain.dataset.mode = m; bRain.setAttribute('aria-pressed', m !== 'auto'); bRain.querySelector('span').textContent = WX[m]; bRain.setAttribute('aria-label', 'Weather: ' + (m === 'auto' ? 'as the line has it' : m === 'rain' ? 'rain all the way' : 'dry all the way') + '. Press to change.'); };
     showWx(o.weatherNow ? o.weatherNow() : 'auto'); bRain.addEventListener('click', () => { o.gesture(); showWx(o.weather()); }); }
@@ -93,7 +95,7 @@ export function createUI(o) {
       frame.style.left = fx + 'px'; frame.style.top = fy + 'px'; frame.style.width = wf + 'px'; frame.style.height = hf + 'px'; LK.fr = [fx, fy, wf, hf]; if (LK.framed) setFramed(small);
       lookX.style.top = (fy - 50) + 'px'; lookX.style.right = (W - fx - wf) + 'px'; LK.frac = hf / H; LK.sx = 2 * (fx + wf / 2 - W / 2) / W; LK.sy = 2 * (H / 2 - (fy + hf / 2)) / r.height; }
     /* the rails are looked at from above: on a narrow page from further off, and under the words */
-    else { lookX.style.top = (small ? 58 : low ? 52 : 84) + 'px'; lookX.style.right = pad + 'px'; LK.frac = small ? .62 : 1; const capB = unfCap.offsetTop + unfCap.offsetHeight, cy = small ? Math.min(H - 150, capB + (H - capB) * .5) : H * .52, cx = small ? W / 2 : W / 2 + Math.min(150, W * .08); LK.ry = Math.min(H - 110, Math.max(H * .62, capB + 84));
+    else { lookX.style.top = (small ? 58 : low ? 52 : 84) + 'px'; lookX.style.right = pad + 'px'; LK.frac = small ? Math.min(.62, .96 * W / H) : 1; const capB = unfCap.offsetTop + unfCap.offsetHeight, cy = small ? Math.min(H - 150, capB + (H - capB) * .5) : H * .52, cx = small ? W / 2 : W / 2 + Math.min(150, W * .08); LK.ry = Math.min(H - 110, Math.max(H * .62, capB + 84));
       LK.sx = 2 * (cx - W / 2) / W; LK.sy = 2 * (H / 2 - cy) / r.height; LK.cy = cy; }
   }
   // the rails that lay out straight: from before the line passes under its own bridge to after it has passed over
@@ -139,7 +141,7 @@ export function createUI(o) {
       if (d.need !== shownNeed) { shownNeed = d.need; gF.classList.toggle('wants', d.need > 0); gR.classList.toggle('wants', d.need < 0); need.classList.toggle('on', d.need !== 0 && started);
         need.textContent = d.need ? 'End of the line. Put her in ' + (d.need > 0 ? 'forward' : 'reverse') + ' to go on.' : ''; }
     },
-    start() { started = true; shownReg = -1; root.classList.add('started'); },
+    start() { started = true; shownReg = -1; root.classList.add('started'); if (ask && !woken) { ask.classList.add('on'); clearTimeout(askT); askT = setTimeout(() => ask.classList.remove('on'), 15000); } },
     place(p) { cardI = -1; cK.textContent = p.lab; cN.textContent = p.name; cA.textContent = ''; cKm.textContent = ''; cF.textContent = p.fact; cF.hidden = false; cP.hidden = true;
       const L = o.looks && o.looks[p.key]; acts.hidden = !L; if (L) { bThen.hidden = !L.then; bUnf.hidden = !L.unfold;
         if (L.then) { const im = bThen.querySelector('img'); if (im.getAttribute('src') !== L.then.thumb) { im.src = L.then.thumb; new Image().src = L.then.src; } bThen.querySelector('span').textContent = 'See it in ' + (L.then.when || 'the ' + L.then.year); }
@@ -150,15 +152,16 @@ export function createUI(o) {
     punch(i) { boxes[i].classList.add('on'); pegs[i].classList.add('on'); const t = $('ticket'); t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); if (cardI === i) { cP.textContent = 'Ticket punched'; cP.classList.add('done'); } },
     finish(s) { $('end-h').textContent = fmt(s.climbed) + ' m climbed'; const m = Math.floor(s.secs / 60), sec = Math.round(s.secs % 60);
       $('end-p').textContent = stations[0].name + ' to ' + stations[stations.length - 1].name + ' in ' + (m ? m + ' min ' : '') + sec + ' s.' + (s.timetable ? ' ' + s.timetable : '');
-      const n = s.punched.filter(Boolean).length; const rows = [['Stations stopped at', n + ' of ' + stations.length], ['Whistle blown', s.whistles + (s.whistles === 1 ? ' time' : ' times')], ['Reverser thrown', s.reversals + (s.reversals === 1 ? ' time' : ' times')]];
-      if (s.bumps) rows.push(['Hard on the buffers', s.bumps + (s.bumps === 1 ? ' time' : ' times')]);
-      $('end-dl').innerHTML = rows.map(r => '<div><dt class="lab">' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join(''); root.classList.add('done'); },
+      const n = s.punched.filter(Boolean).length; const rows = [['Stations stopped at', n + ' of ' + stations.length, 'st'], ['Whistle blown', s.whistles + (s.whistles === 1 ? ' time' : ' times'), 'wh'], ['Reverser thrown', s.reversals + (s.reversals === 1 ? ' time' : ' times'), 'rev']];
+      if (s.bumps) rows.push(['Hard on the buffers', s.bumps + (s.bumps === 1 ? ' time' : ' times'), 'bump']);
+      $('end-dl').innerHTML = rows.map(r => '<div data-k="' + r[2] + '"><dt class="lab">' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join(''); root.classList.add('done'); },
     reset() { root.classList.remove('done'); boxes.forEach(b => b.classList.remove('on')); pegs.forEach(b => b.classList.remove('on')); card.classList.remove('on'); },
     veil(v) { veil.classList.toggle('on', v); },
     auto(v) { bAuto.setAttribute('aria-pressed', v); bAuto.querySelector('span').textContent = v ? 'I will drive' : 'Drive for me'; },
     whistle(v) { wh.classList.toggle('on', v); },
     live() { root.classList.add('live'); },
-    woke() { woken = true; bSound.setAttribute('aria-pressed', true); bSound.querySelector('span').textContent = 'Sound on'; },
+    woke(on = true) { woken = true; if (ask) ask.classList.remove('on'); bSound.setAttribute('aria-pressed', on); bSound.querySelector('span').textContent = on ? 'Sound on' : 'Sound off'; },
+    slept() { woken = false; bSound.setAttribute('aria-pressed', false); bSound.querySelector('span').textContent = 'Tap for sound'; },
     // a look opens over the ride, or shuts: L is the place's entry in LOOKS
     look(kind, L, back) {
       LK.kind = kind; root.classList.toggle('looking', !!kind); lookEl.classList.toggle('on', !!kind);

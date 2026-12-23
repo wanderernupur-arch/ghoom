@@ -4,10 +4,15 @@ export function createSound() {
   let ctx = null, master, an, noise, brown, echoIn, echoOut, rumble, wind, hiss, rainA, rainB, wh = null, on = true, gone = false, birdT = 2, chuffs = 0;
   const data = new Float32Array(1024);
   const bed = (buf, type, f, Q = .7) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = Q; const g = ctx.createGain(); g.gain.value = 0; s.connect(fl); fl.connect(g); g.connect(master); s.start(); return { g, fl }; };
+  /* a browser lets sound start only inside a press it counts: asked on every press until it runs, and whoever listens is told when it does and when it stops */
+  let tell = null; const say = () => { if (tell && ctx) tell(ctx.state === 'running'); };
+  const kick = () => { if (ctx.state === 'running') return; try { const p = ctx.resume(); if (p && p.then) p.then(say, () => {}); } catch (e) {} };
   function boot() {
-    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    if (ctx) { kick(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    ctx = new AC({ latencyHint: 'interactive' });
+    /* an iPhone's ring switch silences a page's sound unless the page says it is playing something, as a film does */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    ctx = new AC({ latencyHint: 'interactive' }); ctx.addEventListener('statechange', say); kick(); say();
     master = ctx.createGain(); master.gain.value = on && !gone ? .9 : 0;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .22;
     an = ctx.createAnalyser(); an.fftSize = 1024; master.connect(comp); comp.connect(an); an.connect(ctx.destination);
@@ -30,7 +35,7 @@ export function createSound() {
   function ping(f, peak, dur, t = t0(), type = 'sine', f1 = f) { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f1 !== f) o.frequency.exponentialRampToValueAtTime(f1, t + dur * .8); const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .004); g.gain.exponentialRampToValueAtTime(.0006, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .03); return g; }
   const live = () => ctx && ctx.state === 'running';
   return {
-    boot, get ctx() { return ctx; },
+    boot, get ctx() { return ctx; }, onState(fn) { tell = fn; },
     /* a line out, for a recorder */
     tap() { if (!ctx) return null; const out = ctx.createMediaStreamDestination(); an.connect(out); return out.stream; },
     toggle(v) { on = v ?? !on; if (ctx) master.gain.setTargetAtTime(on && !gone ? .9 : 0, ctx.currentTime, .05); return on; }, isOn: () => on,

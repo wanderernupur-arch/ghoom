@@ -53,8 +53,8 @@ export function createDirector(R, world, engine, MK = [], sides = []) {
   const cam = engine.camera; const hAt = world.hAt;
   const pt = (name, off = 0) => { const m = R.marks[name], leg = R.legs[m.leg]; return at(leg, m.s + off); };
   const { SHOTS, plan } = shotPlan(R);
-  const S = { A: 0, E: .3, D: 44, F: 26, ap: 14, up: 0, lift: 0, P: new THREE.Vector3(), pk: 0, T: new THREE.Vector3(), init: false, dA: 0, dE: 0, zoom: 1, held: false, idle: 9, mode: 'follow', shot: null, force: null, kx: 0, ky: 0 };
-  const T = new THREE.Vector3(), C = new THREE.Vector3(), v = new THREE.Vector3(), EN = new THREE.Vector3();
+  const S = { A: 0, E: .3, D: 44, F: 26, ap: 14, up: 0, lift: 0, P: new THREE.Vector3(), pk: 0, T: new THREE.Vector3(), init: false, dA: 0, dE: 0, zoom: 1, held: false, idle: 9, mode: 'follow', shot: null, force: null, kx: 0, ky: 0, third: 0, floor: -.3, card: -1, keep: false, nose: [0, 0] };
+  const T = new THREE.Vector3(), C = new THREE.Vector3(), v = new THREE.Vector3(), EN = new THREE.Vector3(), NS = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pick(g) { let s = plan[0]; for (const p of plan) if (p.g <= g + .01) s = p; return s; }
   function update(dt, st, d, near = -1) {
@@ -85,7 +85,7 @@ export function createDirector(R, world, engine, MK = [], sides = []) {
     const quick = 1 + Math.max(0, Math.abs(d.v) - 42) / 45;
     const k = S.init ? 1 - Math.exp(-dt * (sh.still ? 2.4 : sh.spot ? 1.1 : 1.5) * quick) : 1;
     S.A += wrap(A - S.A) * k; S.E = lerp(S.E, E, k); S.D = lerp(S.D, D, k); S.F = lerp(S.F, F, k); S.ap = lerp(S.ap, ap, k); S.up = lerp(S.up, sh.up ?? 0, k);
-    S.T.lerp(T, S.init ? 1 - Math.exp(-dt * Math.max(7, Math.abs(d.v) / 5)) : 1); S.init = true;
+    const cut = !S.init; S.T.lerp(T, S.init ? 1 - Math.exp(-dt * Math.max(7, Math.abs(d.v) / 5)) : 1); S.init = true;
     const a = S.A + S.dA, e = Math.min(1.35, Math.max(.05, S.E + S.dE)), dist = S.D * S.zoom;
     C.set(S.T.x + dist * Math.sin(a) * Math.cos(e), S.T.y + dist * Math.sin(e), S.T.z + dist * Math.cos(a) * Math.cos(e));
     // the ground never comes between the eye and the train: where a hill would, the eye rises over it
@@ -97,6 +97,14 @@ export function createDirector(R, world, engine, MK = [], sides = []) {
     if (!sh.still) for (let t = .1; t < .99; t += .085) { const h = hAt(EN.x + ex * t, EN.z + ez * t) + 1.2; const want = EN.y + (h - EN.y) / t - C.y; if (want > need) need = want; }
     S.lift += (need - S.lift) * (S.init2 ? 1 - Math.exp(-dt * (need > S.lift ? 7 : 1.1)) : 1); S.init2 = true; C.y += S.lift;
     cam.position.copy(C); cam.fov = S.F; cam.updateProjectionMatrix(); cam.lookAt(S.T.x, S.T.y + S.up, S.T.z);
+    /* an upright screen is too narrow to trust the swing of the eye: the engine's face is held on the third of the picture she is heading for, and so inside it.
+       It is kept off the top and the foot, where the bar and a card stand, and above a card that is up. A phone held sideways keeps her face inside the picture the same way, without the third */
+    NS.copy(st.pos).addScaledVector(st.fwd, 3); NS.y += 1.5; cam.updateMatrixWorld();
+    if ((tall > 0 || S.keep) && !sh.still) { const me = cam.matrixWorld.elements, hs = st.fwd.x * me[0] + st.fwd.z * me[2], want = Math.min(1, Math.max(-1, hs / .25)) / 3, lo = Math.max(tall > 0 ? -.3 : -.55, S.card);
+      S.third = cut ? want : lerp(S.third, want, 1 - Math.exp(-dt * 2.4)); S.floor = cut ? lo : lerp(S.floor, lo, 1 - Math.exp(-dt * 1.5)); const tv = Math.tan(S.F * RAD / 2), th = tv * cam.aspect, top = Math.max(tall > 0 ? .42 : .55, S.floor + .1);
+      for (let i = 0; i < 2; i++) { v.copy(NS).project(cam); if (Math.abs(v.z) > 1) break; const gy0 = Math.min(top, Math.max(S.floor, v.y)), gx = tall > 0 ? lerp(v.x, S.third, tall) : Math.min(.7, Math.max(-.7, v.x)), gy = tall > 0 ? lerp(v.y, gy0, tall) : gy0;
+        cam.rotateOnWorldAxis(UP, Math.atan(gx * th) - Math.atan(v.x * th)); cam.rotateX(Math.atan(v.y * tv) - Math.atan(gy * tv)); cam.updateMatrixWorld(); } }
+    v.copy(NS).project(cam); S.nose[0] = v.x; S.nose[1] = v.y;
     /* a still look's frame may stand off the middle of the picture: the lens is shifted, so what the look aims at falls in the middle of its frame */
     const wx = sh.still && sh.shift ? sh.shift[0] : 0, wy = sh.still && sh.shift ? sh.shift[1] : 0; S.kx = lerp(S.kx, wx, k); S.ky = lerp(S.ky, wy, k);
     if (Math.abs(S.kx) > 1e-4 || Math.abs(S.ky) > 1e-4) { const pe = cam.projectionMatrix.elements; pe[8] -= S.kx; pe[9] -= S.ky; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); }

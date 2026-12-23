@@ -45,7 +45,8 @@ function boot() {
   const RAIN = [[0, 0], [360, 0], [520, 1], [1700, 1], [1960, .5], [2120, .32], [2330, 0], [9999, 0]];
   const rainAt = g => { for (let i = 1; i < RAIN.length; i++) if (g <= RAIN[i][0]) { const a = RAIN[i - 1], b = RAIN[i]; return a[1] + (b[1] - a[1]) * clamp((g - a[0]) / (b[0] - a[0])); } return 0; };
   const built = Math.round(performance.now() - t0);
-  let woke = false; const wake = () => { sound.boot(); if (!woke) { woke = true; ui.woke(); } };
+  let woke = false; const wake = () => sound.boot();
+  sound.onState(run => { if (run === woke) return; woke = run; if (run) ui.woke(sound.isOn()); else ui.slept(); });
   const input = { whistle: false, auto: q.has('auto') };
   const fresh = () => ({ started: false, t: 0, top: 0, whistles: 0, reversals: 0, bumps: 0, punched: STATIONS.map(() => false), near: -2, spot: -2, dwell: 0, done: false, jumped: false, pause: 0, toot: 0, lo: 1e9, hi: -1e9 });
   let ride = fresh(); let frames = 0, time = 0;
@@ -116,7 +117,7 @@ function boot() {
     setReg(v) { toHand(); if (input.auto) { input.auto = false; ui.auto(false); } const was = d.reg; d.reg = v; if (v > 0) start(); if ((was === 0) !== (v === 0)) sound.click(); },
     setGear(g) { toHand(); if (input.auto) { input.auto = false; ui.auto(false); } const to = g || -d.gear; if (to === d.gear) return; d.gear = to; ride.reversals++; sound.click(true); },
     whistle(v) { setWhistle(v); },
-    sound() { return sound.toggle(); },
+    sound(v) { return sound.toggle(v); },
     auto(v) { toHand(); input.auto = v; ui.auto(v); if (v) { sound.click(); start(); } else d.reg = 0; },
     weather() { sound.click(); return weather.cycle(); }, weatherNow: () => weather.S.mode,
     nudge() { if (scrolly) scrollBy({ top: Math.round(innerHeight * .5), behavior: 'smooth' }); else hooks.auto(true); },
@@ -197,6 +198,9 @@ function boot() {
     const want = q.has('clear') ? +q.get('clear') : Math.max(0, 1 - bm.mist * 4.5) * (1 - W.rain); clear += (want - clear) * (frozen ? 1 : 1 - Math.exp(-dt * .8)); U.uClear.value = clear; }
   function frame(dt, draw) {
     const sp = sim(dt); follow();
+    /* a card that stands over the foot of a phone's picture: the engine is kept above it */
+    if (director.S.keep || engine.camera.aspect < .9) { const up = ride.done && root.classList.contains('done') && endEl.offsetParent ? endEl : cardEl.classList.contains('on') ? cardEl : null; let c = -1;
+      if (up) { const er = up.getBoundingClientRect(), cr = canvas.getBoundingClientRect(); if (er.top - cr.top > cr.height * .3) c = Math.min(.3, 1 - 2 * (er.top - cr.top) / cr.height + .2); } director.S.card = c; }
     aim(); director.update(dt, st, d, ride.near);
     air(dt); scenery.update(engine.camera);
     if (draw !== false) engine.render(st.pos, time);
@@ -209,7 +213,9 @@ function boot() {
 
   // ----- size, and a drawing scale that follows the frame gap
   const AD = { n: 0, sum: 0, cnt: 0, scale: 1, top: 1, drops: 0, last: 0, checks: 0, good: 0, rose: 0, hold: 0 };
-  const deckEl = document.querySelector('.deck');
+  const deckEl = document.querySelector('.deck'), endEl = document.getElementById('end'), cardEl = document.getElementById('card');
+  /* a phone held sideways is short of room: there too the engine's face is kept inside the picture */
+  director.S.keep = small && typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
   function resize(reset) { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
     /* the controls float over the foot of the picture: the lens is aimed at the middle of what shows above them */
     const foot = deckEl && deckEl.offsetParent && !root.classList.contains('bare') ? Math.max(0, canvas.getBoundingClientRect().bottom - deckEl.getBoundingClientRect().top) : 0;
@@ -242,7 +248,8 @@ function boot() {
       below = isBelow; if (isBelow || Math.abs(y - progY) < 2) return; progY = -9; if (mode === 'hand') toScroll(); }, { passive: true });
     /* going to read: the train stands where it is, also when a hand was driving, and the page is let go of */
     document.querySelectorAll('a[href="#line"]').forEach(a => a.addEventListener('click', () => { toScroll(); sv = 0; hold = performance.now(); })); }
-  rideEl.addEventListener('pointerdown', wake, true); addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key !== 'Escape' && e.key !== 'Tab') wake(); });
+  /* a finger coming down is not yet a press to a phone's browser; the finger lifting is */
+  for (const t of ['pointerdown', 'pointerup', 'touchend', 'click']) rideEl.addEventListener(t, wake, true); addEventListener('keydown', e => { if (!e.metaKey && !e.ctrlKey && !e.altKey && e.key !== 'Escape' && e.key !== 'Tab') wake(); });
   resize(true); addEventListener('resize', () => resize(true));
   for (const k of ['exposure', 'aperture', 'punch', 'sat', 'bloom', 'dof']) if (q.has(k)) engine.lens[k] = +q.get(k);
   if (q.has('g')) place(+q.get('g'));
@@ -263,7 +270,11 @@ function boot() {
   // ----- a hand on the picture: drag to look round, tap the engine for a toot
   let drag = null;
   canvas.addEventListener('pointerdown', e => { wake(); drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), id: e.pointerId }; director.S.held = true; canvas.classList.add('held'); try { canvas.setPointerCapture(e.pointerId); } catch (err) {} });
-  canvas.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; director.drag(e.clientX - drag.x, e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; });
+  /* under a finger an up-and-down move is the scroll's: only a move that sets off across the picture swings the eye, and it never tips it */
+  canvas.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (e.pointerType === 'mouse') director.drag(dx, dy);
+    else { if (!drag.axis) { const ax = Math.abs(e.clientX - drag.x0), ay = Math.abs(e.clientY - drag.y0); if (ax + ay > 8) drag.axis = ax > ay * 1.2 ? 'x' : 'y'; } if (drag.axis === 'x') director.drag(dx, 0); }
+    drag.x = e.clientX; drag.y = e.clientY; });
   const up = e => { if (!drag) return; const still = Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6 && performance.now() - drag.t < 400; director.S.held = false; canvas.classList.remove('held'); drag = null;
     if (e.type !== 'pointerup' || !still) return; const r = canvas.getBoundingClientRect(); sp3.copy(st.pos); sp3.y += 1.6; sp3.project(engine.camera);
     const sx = r.left + (sp3.x * .5 + .5) * r.width, sy = r.top + (-sp3.y * .5 + .5) * r.height; if (Math.hypot(e.clientX - sx, e.clientY - sy) < Math.max(70, r.width * .07)) { setWhistle(true); ride.toot = .45; } };
@@ -287,6 +298,6 @@ function boot() {
     /* a cut, for whoever is filming: the page and the train are put at y together */
     cutTo(y) { scrollTo({ top: Math.round(y), behavior: 'instant' }); sj = jAt(y); sv = 0; drive.scrub(sj, 0, 0); steam.clear(); director.snap(); ride.near = -2; ride.spot = -2; ride.snapAir = true; },
     state: () => ({ mode, j: +drive.jOf().toFixed(1), y: Math.round(scrollY), climb: climbPx, rain: +weather.S.rain.toFixed(2), wet: +weather.S.wet.toFixed(2), lamp: +weather.S.lamp.toFixed(2), weather: weather.S.mode, woke, g: +d.g.toFixed(1), leg: d.leg, p: +d.p.toFixed(1), v: +d.v.toFixed(2), gear: d.gear, reg: +d.reg.toFixed(2), need: d.need, started: ride.started, done: ride.done, look: LOOK.kind, posed: LOOK.posed, lk: ui.lookInfo(), card: document.getElementById('card').classList.contains('on'), punched: ride.punched.map(Number).join(''), near: ride.near, whistles: ride.whistles, reversals: ride.reversals,
-      frames, scale: +AD.scale.toFixed(2), gap: +AD.last.toFixed(1), drops: AD.drops, px: engine.size(), steam: steam.count(), cam: engine.camera.position.toArray().map(x => +x.toFixed(1)), pos: st.pos.toArray().map(x => +x.toFixed(1)), alt: Math.round(scale.alt(d.g - R.legs[d.leg].sign * HALF)), sound: sound.state(), level: +sound.level().toFixed(4), shot: director.S.shot && director.S.shot.sec, lens: [+engine.lens.focus.toFixed(1), +engine.lens.aperture.toFixed(1)] }) };
+      frames, scale: +AD.scale.toFixed(2), gap: +AD.last.toFixed(1), drops: AD.drops, px: engine.size(), steam: steam.count(), cam: engine.camera.position.toArray().map(x => +x.toFixed(1)), pos: st.pos.toArray().map(x => +x.toFixed(1)), alt: Math.round(scale.alt(d.g - R.legs[d.leg].sign * HALF)), sound: sound.state(), nose: director.S.nose.map(x => +x.toFixed(3)), tilt: [+director.S.dA.toFixed(3), +director.S.dE.toFixed(3)], level: +sound.level().toFixed(4), shot: director.S.shot && director.S.shot.sec, lens: [+engine.lens.focus.toFixed(1), +engine.lens.aperture.toFixed(1)] }) };
   window.__stage = { ready: () => true, render: still, status: () => ({ built, trees: world.treeCount, tiles: world.tiles.length, calls: engine.renderer.info.render.calls, tris: engine.renderer.info.render.triangles, ...window.__ghoom.state() }) };
 }

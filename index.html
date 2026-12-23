@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghoom. Drive the Darjeeling toy train</title>
+<meta name="description" content="The Darjeeling Himalayan Railway as a model you drive: one small steam engine, 2,144 metres up from the plains of Bengal to Ghum, and on down to Darjeeling.">
+<meta name="theme-color" content="#f1ebdd">
+<link rel="canonical" href="https://wanderernupur-arch.github.io/ghoom/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wanderernupur-arch.github.io/ghoom/">
+<meta property="og:site_name" content="Behind the Familiar">
+<meta property="og:title" content="Ghoom. Drive the Darjeeling toy train">
+<meta property="og:description" content="The Darjeeling Himalayan Railway as a model you drive: one small steam engine, 2,144 metres up from the plains of Bengal to Ghum, and on down to Darjeeling.">
+<meta property="og:image" content="https://wanderernupur-arch.github.io/ghoom/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small blue steam engine and two carriages at a station in hill mist, under the name Ghoom.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wanderernupur-arch.github.io/ghoom/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/ghoom.css">
+<script>(function () { var d = document.documentElement, q = new URLSearchParams(location.search), pre = false; try { pre = !q.has('freeze') && (!q.has('film') || q.has('scroll')) && !q.has('noscroll') && !q.has('nogl') && !!document.createElement('canvas').getContext('webgl2'); if (pre) history.scrollRestoration = 'manual'; } catch (e) { pre = false; } d.className = pre ? 'js pre' : 'js'; })();</script>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<a class="skip" href="#line">Skip the ride and read about the line</a>
+<div id="climb">
+<section id="ride" aria-label="The ride">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="img/poster-tall.jpg" width="780" height="1688"><img id="poster" src="img/poster.jpg" width="1600" height="900" alt="A small blue steam engine and two coaches standing at a station on a model of a hill railway."></picture>
+  <canvas id="stage" data-unit="bg" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div id="veil"></div>
+
+  <header class="bar">
+    <a class="mark" href="#ride">Ghoom</a>
+    <p class="tag lab">The Darjeeling Himalayan Railway, as a model you drive</p>
+    <nav class="hud" aria-label="Ride">
+      <button class="btn" id="b-auto" type="button" aria-pressed="false"><span>Drive for me</span></button>
+      <button class="btn" id="b-rain" type="button" aria-pressed="false"><i class="drop" aria-hidden="true"></i><span>Weather as it comes</span></button>
+      <button class="btn" id="b-sound" type="button" aria-pressed="true"><i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span>Sound on</span></button>
+      <a class="btn" href="#line">The line</a>
+    </nav>
+  </header>
+
+  <div class="cover">
+    <h1>Ghoom</h1>
+    <p class="lede">Drive one small steam engine up 2,144 metres, from the plains of Bengal to Ghum, and on down to Darjeeling.</p>
+    <button class="cue hud" id="cue" type="button"><i aria-hidden="true"></i><span class="lab"><span class="c-m">Scroll</span><span class="c-t">Swipe up</span> to drive</span></button>
+  </div>
+
+  <div class="hud">
+    <div class="look" id="look">
+      <figure class="then" id="then">
+        <div class="frame" id="then-frame">
+          <div class="old"><img id="then-img" alt="" draggable="false" decoding="async"><span class="yr" id="then-yr" aria-hidden="true"></span></div>
+          <div class="new"><span class="now lab" aria-hidden="true">The model</span></div>
+          <button class="grip" id="then-grip" type="button" role="slider" aria-label="Slide between the photograph and the model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i aria-hidden="true"></i></button>
+        </div>
+        <figcaption class="cap" id="then-cap">
+          <h2 id="then-t"></h2>
+          <p id="then-l"></p>
+          <p class="pose" id="then-p" role="status"></p>
+          <p class="cred"><a id="then-c" rel="noopener" target="_blank"></a></p>
+        </figcaption>
+      </figure>
+      <div class="unf" id="unf">
+        <div class="mist" id="unf-mist"></div>
+        <div class="pad" id="unf-pad"></div>
+        <svg id="unf-svg" aria-hidden="true"><path class="u-dim" id="u-dim"/><path class="u-halo" id="u-halo"/><path class="u-sl" id="u-sl"/><path class="u-rl" id="u-rl"/><path class="u-in" id="u-in"/><path class="u-mid" id="u-mid"/><circle class="u-pass" id="u-a" r="7"/><circle class="u-pass" id="u-b" r="7"/><circle class="u-dot" id="u-dot" r="8"/></svg>
+        <span class="tagl" id="unf-la" aria-hidden="true">under the bridge</span><span class="tagl" id="unf-lb" aria-hidden="true">over the bridge</span><span class="tagl" id="unf-ll"></span>
+        <div class="unf-cap pane" id="unf-cap">
+          <p class="lab">On the line</p>
+          <h2 id="unf-t"></h2>
+          <p id="unf-l"></p>
+          <p class="lab fig2" id="unf-f"></p>
+          <button class="btn go" id="unf-play" type="button">Lay it straight</button>
+        </div>
+      </div>
+      <button class="btn x" id="look-x" type="button">Back to the ride</button>
+    </div>
+    <div class="staff" id="staff" aria-hidden="true"></div>
+    <div class="alt" id="alt" aria-live="off"><span class="alt-n" id="alt-n">114</span><span class="alt-u">m</span><span class="alt-l lab" id="alt-l">metres above the sea</span></div>
+
+    <aside class="card pane" id="card" aria-live="polite">
+      <p class="lab" id="card-k">Station</p>
+      <h2 id="card-n"></h2>
+      <p class="fig"><span id="card-alt"></span><span id="card-km"></span></p>
+      <p class="fact" id="card-f" hidden></p>
+      <p class="acts" id="card-acts" hidden><button class="btn then-b" id="b-then" type="button"><img alt="" width="46" height="30"><span>See it then</span></button><button class="btn" id="b-unfold" type="button">Unfold it</button></p>
+      <p class="lab tick" id="card-p"></p>
+    </aside>
+
+    <div class="end pane" id="end" role="status">
+      <p class="lab">You have arrived</p>
+      <h2 id="end-h"></h2>
+      <p class="end-p" id="end-p"></p>
+      <dl id="end-dl"></dl>
+      <p class="end-b"><button class="btn go" id="again" type="button">Ride again</button><a class="btn" href="#line">Read about the line</a><button class="btn" id="end-x" type="button">Keep driving</button></p>
+      <p class="end-by"><a class="lab" href="https://www.youtube.com/@BehindTheFamiliarFilms" target="_blank" rel="noopener">Made by Behind the Familiar<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.4 2H8v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+
+    <p class="need" id="need" role="status"></p>
+
+    <div class="deck pane">
+      <div class="ticket" id="ticket">
+        <p class="lab">One ride <span>No. <b id="tk-no"></b></span></p>
+        <p class="tk-route">New Jalpaiguri <i>to</i> Darjeeling</p>
+        <ol class="tk-boxes" id="tk-boxes" aria-label="Stations punched"></ol>
+      </div>
+      <div class="profile" id="profile"></div>
+      <div class="levers">
+        <button class="btn whistle" id="whistle" type="button">Whistle</button>
+        <div class="rev" role="group" aria-label="Reverser">
+          <button id="g-rev" type="button" aria-pressed="false">Reverse</button><button id="g-fwd" type="button" aria-pressed="true">Forward</button>
+        </div>
+        <div class="reg" id="reg" role="slider" tabindex="0" aria-label="Regulator" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="reg-knob" id="reg-knob"><span class="lab" id="reg-word">Start</span></span>
+        </div>
+        <p class="keys lab">Scroll to drive, or take the regulator. R, reverser. Space, whistle. Drag the picture to look round.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fallback">
+    <p>This page is a model railway you drive, drawn live in the browser. It needs WebGL 2 and scripts, and this browser has not given it both. The rest of the page reads without them.</p>
+  </div>
+</section>
+</div>
+
+<main id="line">
+<section class="sec" aria-labelledby="h-line">
+  <p class="lab">The line</p>
+  <h2 id="h-line">Eighty-eight kilometres, two feet wide.</h2>
+  <div class="cols">
+    <p>The Darjeeling Himalayan Railway climbs from the plains of Bengal to Ghum, 2,258 metres up, then drops to Darjeeling.<sup><a href="#s5">5</a></sup> It opened all the way on 4 July 1881 and has been a World Heritage site since 1999.<sup><a href="#s1">1</a>, <a href="#s2">2</a></sup> It has no tunnels and no rack. The wheels grip the rails and nothing else.<sup><a href="#s1">1</a>, <a href="#s8">8</a></sup></p>
+    <p class="aside">Ghoom is how some of the station’s own signs spell Ghum.<sup><a href="#s18">18</a></sup> The name is said to mean the bend of the hill there.<sup><a href="#s1">1</a>, <a href="#s7">7</a></sup> In Hindi, <i>ghoomna</i> is to turn, to go round, to wander.<sup><a href="#s17">17</a></sup></p>
+  </div>
+  <ul class="figs">
+    <li><b>88</b><span>km long<sup><a href="#s2">2</a></sup></span></li>
+    <li><b>610</b><span>mm between the rails<sup><a href="#s1">1</a></sup></span></li>
+    <li><b>2,144</b><span>m climbed to Ghum<sup><a href="#s5">5</a></sup></span></li>
+    <li><b>1 in 18</b><span>at its steepest<sup><a href="#s4">4</a></sup></span></li>
+    <li><b>0</b><span>tunnels<sup><a href="#s8">8</a></sup></span></li>
+    <li><b>73%</b><span>of it on a curve<sup><a href="#s3">3</a></sup></span></li>
+  </ul>
+</section>
+
+<div class="track" aria-hidden="true"></div>
+<section class="sec story" id="story" aria-labelledby="h-story">
+  <p class="lab">The story</p>
+  <h2 id="h-story">Six stops, in the order it happened.</h2>
+  <div class="chaps">
+    <div class="rail" aria-hidden="true"><i class="rail-t"></i></div>
+    <article class="chap nopic" aria-labelledby="c-njp">
+      <div class="chap-b">
+        <p class="lab where"><b>New Jalpaiguri</b> 114 m · km 0 · where the line begins, since 1964</p>
+        <p class="chap-y" aria-hidden="true">1870s</p>
+        <h3 id="c-njp">Six days from Calcutta.</h3>
+        <p class="tale">Before the line the way up was a train, a steam ferry over the Ganges, a bullock cart and then the hill road. It took five to six days.<sup><a href="#s21">21</a></sup> By the railway’s own figure, rice that sold for Rs 98 a ton at the foot of the hills cost Rs 238 in Darjeeling.<sup><a href="#s23">23</a></sup></p>
+        <p class="acts2"><a class="btn go" href="#ride" data-jump="0">Ride to New Jalpaiguri</a></p>
+      </div>
+      <div class="chap-s">
+        <p class="swap plate" tabindex="0"><span class="sw"><b>5 to 6 days</b><i class="lab">Calcutta to Darjeeling, before the line</i></span><span class="sw-t" aria-hidden="true"></span><span class="sw"><b>under 24 hours</b><i class="lab">by 1896, with it<sup><a href="#s21">21</a></sup></i></span></p>
+      </div>
+    </article>
+    <article class="chap" aria-labelledby="c-sukna">
+      <div class="chap-b">
+        <p class="lab where"><b>Sukna</b> 162 m · km 17 · the dry site</p>
+        <p class="chap-y" aria-hidden="true">1878</p>
+        <h3 id="c-sukna">A tramway on the cart road.</h3>
+        <p class="tale">Neither railway on the plains would take on the hills.<sup><a href="#s23">23</a></sup> In March 1878 Franklin Prestage, the agent of one of them, drew up a steam tramway two feet wide, to run on the cart road the government had already cut up the hill.<sup><a href="#s1">1</a>, <a href="#s8">8</a>, <a href="#s21">21</a></sup> His company raised Rs 14 lakh, almost all of it in India, and began work in the spring of 1879.<sup><a href="#s21">21</a>, <a href="#s24">24</a></sup> The line opened to Kurseong on 23 August 1880 and reached Darjeeling on 4 July 1881.<sup><a href="#s1">1</a></sup></p>
+        <p class="acts2"><a class="btn go" href="#ride" data-jump="1">Ride to Sukna</a></p>
+      </div>
+      <div class="chap-s">
+        <figure class="snap">
+          <a class="snap-a" href="?at=482#ride" data-at="482" data-look="then"><img src="img/then/forest-1896.jpg" width="1600" height="1210" loading="lazy" decoding="async" alt="A photograph printed in 1896. Rails run straight through tall forest. A small engine stands on them in the distance, steam rising into the trees, with men beside it."><span class="snap-y" aria-hidden="true">1890s</span><span class="snap-go">Stand the model beside it</span></a>
+          <figcaption>Through the forest, near Sukna. Fred. Ahrle, from the railway’s guide of 1896. <a href="https://archive.org/details/darjeelinghimal00unkngoog" rel="noopener">Stanford University Libraries</a>.<sup><a href="#s21">21</a></sup></figcaption>
+        </figure>
+        <p class="swap plate" tabindex="0"><span class="sw"><b>£6,000</b><i class="lab">a mile, the cart road</i></span><span class="sw-t" aria-hidden="true"></span><span class="sw"><b>£3,500</b><i class="lab">a mile, the railway laid on it<sup><a href="#s21">21</a></sup></i></span></p>
+      </div>
+    </article>
+    <article class="chap" aria-labelledby="c-tindharia">
+      <div class="chap-b">
+        <p class="lab where"><b>Tindharia</b> 860 m · km 37 · the three ridges</p>
+        <p class="chap-y" aria-hidden="true">1882</p>
+        <h3 id="c-tindharia">Round in a loop, back up a zig-zag.</h3>
+        <p class="tale">The first line was too steep in places. In 1882 the railway added loops and reverses between Sukna and Gayabari, “to get an easier ascent”, as its guide of 1896 put it.<sup><a href="#s20">20</a>, <a href="#s21">21</a></sup></p>
+        <p class="acts2"><a class="btn go" href="#ride" data-jump="2">Ride to Tindharia</a><a class="btn" href="?at=650#ride" data-at="650" data-look="unfold">Unfold the loop</a><a class="btn" href="?at=1040#ride" data-at="1040" data-look="unfold">Unfold the reverse</a></p>
+        <figure class="snap" style="--w:400px">
+          <a class="snap-a" href="?at=1234.84#ride" data-at="1234.84" data-look="then"><img src="img/then/reverse-1903.jpg" width="1600" height="1489" loading="lazy" decoding="async" alt="A photograph of 1903, taken from above. Three lines of track fan out down a hillside. A small engine stands on the middle one, facing the camera, with wagons behind it."><span class="snap-y" aria-hidden="true">1903</span><span class="snap-go">Stand the model beside it</span></a>
+          <figcaption>A reverse, from a stereo card of 1903. Underwood &amp; Underwood. <a href="https://www.loc.gov/pictures/item/2020681465/" rel="noopener">Library of Congress</a>.<sup><a href="#s29">29</a></sup></figcaption>
+        </figure>
+      </div>
+      <div class="chap-s">
+        <figure class="snap">
+          <a class="snap-a" href="?at=740#ride" data-at="740" data-look="then"><img src="img/then/loop-1880s.jpg" width="1600" height="958" loading="lazy" decoding="async" alt="A photograph from the 1880s. A short train stands on a curve above a stone bridge. A second line passes under the bridge and away to the right."><span class="snap-y" aria-hidden="true">1880s</span><span class="snap-go">Stand the model beside it</span></a>
+          <figcaption>The loop below Tindharia. Attributed to Samuel Bourne, 1881 to 1890. <a href="https://hdl.handle.net/10934/RM0001.COLLECT.250677" rel="noopener">Rijksmuseum, Amsterdam</a>.<sup><a href="#s22">22</a></sup></figcaption>
+        </figure>
+        <p class="swap plate" tabindex="0"><span class="sw"><b>4 loops,<br>4 reverses</b><i class="lab">built in 1882</i></span><span class="sw-t" aria-hidden="true"></span><span class="sw"><b>3 loops,<br>6 reverses</b><i class="lab">today<sup><a href="#s4">4</a>, <a href="#s20">20</a></sup></i></span></p>
+      </div>
+      <div class="plans">
+        <figure class="plan" tabindex="0">
+          <svg viewBox="0 0 360 260" role="img" aria-label="Plan of the loop in the model. The line circles once and crosses over itself.">
+            <path class="sl " d="M167.0 244.0L167.2 237.0L167.3 230.0L167.3 222.9L167.3 215.9L167.3 208.9L167.3 201.8L167.3 194.8L167.3 187.8L167.3 180.8L167.3 173.7L167.3 166.7L167.3 159.7L167.3 152.7L167.3 145.6L167.3 138.6L167.3 131.6L167.3 124.5L167.3 117.5L167.3 110.5L167.3 103.5L167.3 96.4L167.3 89.4L167.3 82.4L167.1 75.4L166.3 68.4L164.7 61.5L162.3 54.9L159.3 48.6L155.5 42.7L151.2 37.2L146.2 32.2L140.7 27.8L134.8 24.1L128.5 20.9L121.9 18.6L115.1 16.9L108.1 16.1L101.1 16.0L94.1 16.7L87.2 18.1L80.5 20.4L74.2 23.3L68.1 26.9L62.5 31.2L57.5 36.0L53.0 41.4L49.1 47.3L45.8 53.5L43.4 60.1L41.6 66.8L40.6 73.8L40.3 80.8L40.9 87.8L42.2 94.7L44.3 101.4L47.0 107.9L50.6 114.0L54.7 119.6L59.4 124.8L64.7 129.5L70.5 133.4L76.6 136.8L83.2 139.4L89.9 141.4L96.8 142.5L103.8 142.9L110.9 142.9L117.9 142.9"/><path class="rl " d="M167.0 244.0L167.2 237.0L167.3 230.0L167.3 222.9L167.3 215.9L167.3 208.9L167.3 201.8L167.3 194.8L167.3 187.8L167.3 180.8L167.3 173.7L167.3 166.7L167.3 159.7L167.3 152.7L167.3 145.6L167.3 138.6L167.3 131.6L167.3 124.5L167.3 117.5L167.3 110.5L167.3 103.5L167.3 96.4L167.3 89.4L167.3 82.4L167.1 75.4L166.3 68.4L164.7 61.5L162.3 54.9L159.3 48.6L155.5 42.7L151.2 37.2L146.2 32.2L140.7 27.8L134.8 24.1L128.5 20.9L121.9 18.6L115.1 16.9L108.1 16.1L101.1 16.0L94.1 16.7L87.2 18.1L80.5 20.4L74.2 23.3L68.1 26.9L62.5 31.2L57.5 36.0L53.0 41.4L49.1 47.3L45.8 53.5L43.4 60.1L41.6 66.8L40.6 73.8L40.3 80.8L40.9 87.8L42.2 94.7L44.3 101.4L47.0 107.9L50.6 114.0L54.7 119.6L59.4 124.8L64.7 129.5L70.5 133.4L76.6 136.8L83.2 139.4L89.9 141.4L96.8 142.5L103.8 142.9L110.9 142.9L117.9 142.9"/><path class="in " d="M167.0 244.0L167.2 237.0L167.3 230.0L167.3 222.9L167.3 215.9L167.3 208.9L167.3 201.8L167.3 194.8L167.3 187.8L167.3 180.8L167.3 173.7L167.3 166.7L167.3 159.7L167.3 152.7L167.3 145.6L167.3 138.6L167.3 131.6L167.3 124.5L167.3 117.5L167.3 110.5L167.3 103.5L167.3 96.4L167.3 89.4L167.3 82.4L167.1 75.4L166.3 68.4L164.7 61.5L162.3 54.9L159.3 48.6L155.5 42.7L151.2 37.2L146.2 32.2L140.7 27.8L134.8 24.1L128.5 20.9L121.9 18.6L115.1 16.9L108.1 16.1L101.1 16.0L94.1 16.7L87.2 18.1L80.5 20.4L74.2 23.3L68.1 26.9L62.5 31.2L57.5 36.0L53.0 41.4L49.1 47.3L45.8 53.5L43.4 60.1L41.6 66.8L40.6 73.8L40.3 80.8L40.9 87.8L42.2 94.7L44.3 101.4L47.0 107.9L50.6 114.0L54.7 119.6L59.4 124.8L64.7 129.5L70.5 133.4L76.6 136.8L83.2 139.4L89.9 141.4L96.8 142.5L103.8 142.9L110.9 142.9L117.9 142.9"/><path class="halo" d="M117.9 142.9L125.0 142.9L132.0 142.9L139.1 142.9L146.1 142.9L153.2 142.9L160.2 142.9L167.3 142.9L174.3 142.9L181.4 142.9L188.4 142.9L195.5 142.9L202.5 142.9L209.6 142.9L216.6 142.9L223.7 142.9L230.8 142.9L237.8 142.9L244.9 142.8L251.9 142.3L258.9 141.3L265.8 139.8L272.6 137.9L279.2 135.6L285.7 132.9L292.0 129.7L298.1 126.1L303.9 122.1L309.5 117.8L314.7 113.1L319.7 108.1"/><path class="sl " d="M117.9 142.9L125.0 142.9L132.0 142.9L139.1 142.9L146.1 142.9L153.2 142.9L160.2 142.9L167.3 142.9L174.3 142.9L181.4 142.9L188.4 142.9L195.5 142.9L202.5 142.9L209.6 142.9L216.6 142.9L223.7 142.9L230.8 142.9L237.8 142.9L244.9 142.8L251.9 142.3L258.9 141.3L265.8 139.8L272.6 137.9L279.2 135.6L285.7 132.9L292.0 129.7L298.1 126.1L303.9 122.1L309.5 117.8L314.7 113.1L319.7 108.1"/><path class="rl " d="M117.9 142.9L125.0 142.9L132.0 142.9L139.1 142.9L146.1 142.9L153.2 142.9L160.2 142.9L167.3 142.9L174.3 142.9L181.4 142.9L188.4 142.9L195.5 142.9L202.5 142.9L209.6 142.9L216.6 142.9L223.7 142.9L230.8 142.9L237.8 142.9L244.9 142.8L251.9 142.3L258.9 141.3L265.8 139.8L272.6 137.9L279.2 135.6L285.7 132.9L292.0 129.7L298.1 126.1L303.9 122.1L309.5 117.8L314.7 113.1L319.7 108.1"/><path class="in " d="M117.9 142.9L125.0 142.9L132.0 142.9L139.1 142.9L146.1 142.9L153.2 142.9L160.2 142.9L167.3 142.9L174.3 142.9L181.4 142.9L188.4 142.9L195.5 142.9L202.5 142.9L209.6 142.9L216.6 142.9L223.7 142.9L230.8 142.9L237.8 142.9L244.9 142.8L251.9 142.3L258.9 141.3L265.8 139.8L272.6 137.9L279.2 135.6L285.7 132.9L292.0 129.7L298.1 126.1L303.9 122.1L309.5 117.8L314.7 113.1L319.7 108.1"/>
+            <g class="tr" style="offset-path: path('M167.0 244.0L167.2 237.0L167.3 230.0L167.3 222.9L167.3 215.9L167.3 208.9L167.3 201.8L167.3 194.8L167.3 187.8L167.3 180.8L167.3 173.7L167.3 166.7L167.3 159.7L167.3 152.7L167.3 145.6L167.3 138.6L167.3 131.6L167.3 124.5L167.3 117.5L167.3 110.5L167.3 103.5L167.3 96.4L167.3 89.4L167.3 82.4L167.1 75.4L166.3 68.4L164.7 61.5L162.3 54.9L159.3 48.6L155.5 42.7L151.2 37.2L146.2 32.2L140.7 27.8L134.8 24.1L128.5 20.9L121.9 18.6L115.1 16.9L108.1 16.1L101.1 16.0L94.1 16.7L87.2 18.1L80.5 20.4L74.2 23.3L68.1 26.9L62.5 31.2L57.5 36.0L53.0 41.4L49.1 47.3L45.8 53.5L43.4 60.1L41.6 66.8L40.6 73.8L40.3 80.8L40.9 87.8L42.2 94.7L44.3 101.4L47.0 107.9L50.6 114.0L54.7 119.6L59.4 124.8L64.7 129.5L70.5 133.4L76.6 136.8L83.2 139.4L89.9 141.4L96.8 142.5L103.8 142.9L110.9 142.9L117.9 142.9L117.9 142.9L125.0 142.9L132.0 142.9L139.1 142.9L146.1 142.9L153.2 142.9L160.2 142.9L167.3 142.9L174.3 142.9L181.4 142.9L188.4 142.9L195.5 142.9L202.5 142.9L209.6 142.9L216.6 142.9L223.7 142.9L230.8 142.9L237.8 142.9L244.9 142.8L251.9 142.3L258.9 141.3L265.8 139.8L272.6 137.9L279.2 135.6L285.7 132.9L292.0 129.7L298.1 126.1L303.9 122.1L309.5 117.8L314.7 113.1L319.7 108.1')"><path class="eb" d="M-4.6 -4.9H7.4a4.9 4.9 0 0 1 0 9.8H-4.6z"/><rect class="ec" x="-12.8" y="-6.1" width="9.2" height="12.2" rx="1.6"/><circle class="ec" cx="8" r="2.1"/><circle class="ef" cx="2.6" r="1.6"/></g>
+          </svg>
+          <figcaption><b>A loop.</b> The line circles a spur and crosses over itself on a bridge.<sup><a href="#s8">8</a></sup> The railway has three: Chunabhatti, Agony Point and Batasia.<sup><a href="#s1">1</a></sup></figcaption>
+        </figure>
+        <figure class="plan" tabindex="0">
+          <svg viewBox="0 0 360 260" role="img" aria-label="Plan of the reverse in the model. Three legs of track that meet at two dead ends.">
+            <path class="sl " d="M260.8 211.3L256.7 213.2L252.5 215.1L248.4 216.8L244.2 218.4L240.0 219.7L235.9 220.8L231.7 221.7L227.5 222.4L223.3 222.8L219.1 223.0L214.9 223.0L210.7 222.7L206.5 222.5L202.3 222.2L198.1 222.0L193.9 221.7L189.7 221.5L185.5 221.2L181.4 221.0L177.2 220.7L173.0 220.4L168.8 220.2L164.6 219.9L160.4 219.7L156.2 219.4L152.0 219.2L147.8 218.9L143.6 218.7L139.4 218.4L135.2 218.2L131.0 217.9L126.8 217.6L122.6 217.4L118.5 217.1L114.3 216.9L110.1 216.6L105.9 216.4L101.7 216.1L97.5 215.9L93.3 215.6L89.1 215.3L84.9 215.1L80.7 214.8L76.5 214.6L72.3 214.3L68.1 214.1L63.9 213.8L59.7 213.6L55.5 213.3L51.4 213.1L47.2 212.8L43.0 212.5L38.8 212.3L34.6 212.0L30.4 211.8L26.2 211.5L22.0 211.3"/><path class="rl " d="M260.8 211.3L256.7 213.2L252.5 215.1L248.4 216.8L244.2 218.4L240.0 219.7L235.9 220.8L231.7 221.7L227.5 222.4L223.3 222.8L219.1 223.0L214.9 223.0L210.7 222.7L206.5 222.5L202.3 222.2L198.1 222.0L193.9 221.7L189.7 221.5L185.5 221.2L181.4 221.0L177.2 220.7L173.0 220.4L168.8 220.2L164.6 219.9L160.4 219.7L156.2 219.4L152.0 219.2L147.8 218.9L143.6 218.7L139.4 218.4L135.2 218.2L131.0 217.9L126.8 217.6L122.6 217.4L118.5 217.1L114.3 216.9L110.1 216.6L105.9 216.4L101.7 216.1L97.5 215.9L93.3 215.6L89.1 215.3L84.9 215.1L80.7 214.8L76.5 214.6L72.3 214.3L68.1 214.1L63.9 213.8L59.7 213.6L55.5 213.3L51.4 213.1L47.2 212.8L43.0 212.5L38.8 212.3L34.6 212.0L30.4 211.8L26.2 211.5L22.0 211.3"/><path class="in " d="M260.8 211.3L256.7 213.2L252.5 215.1L248.4 216.8L244.2 218.4L240.0 219.7L235.9 220.8L231.7 221.7L227.5 222.4L223.3 222.8L219.1 223.0L214.9 223.0L210.7 222.7L206.5 222.5L202.3 222.2L198.1 222.0L193.9 221.7L189.7 221.5L185.5 221.2L181.4 221.0L177.2 220.7L173.0 220.4L168.8 220.2L164.6 219.9L160.4 219.7L156.2 219.4L152.0 219.2L147.8 218.9L143.6 218.7L139.4 218.4L135.2 218.2L131.0 217.9L126.8 217.6L122.6 217.4L118.5 217.1L114.3 216.9L110.1 216.6L105.9 216.4L101.7 216.1L97.5 215.9L93.3 215.6L89.1 215.3L84.9 215.1L80.7 214.8L76.5 214.6L72.3 214.3L68.1 214.1L63.9 213.8L59.7 213.6L55.5 213.3L51.4 213.1L47.2 212.8L43.0 212.5L38.8 212.3L34.6 212.0L30.4 211.8L26.2 211.5L22.0 211.3"/><path class="sl " d="M22.0 211.3L26.2 211.5L30.4 211.8L34.6 212.0L38.9 212.3L43.1 212.5L47.3 212.8L51.5 213.1L55.7 213.3L59.9 213.6L64.1 213.8L68.3 214.1L72.6 214.3L76.8 214.6L80.8 211.0L84.8 207.0L88.8 203.0L92.8 199.0L96.7 195.0L100.7 191.0L104.7 187.0L108.7 183.0L112.7 179.0L116.7 175.0L120.7 171.0L124.7 166.9L128.7 162.9L132.6 158.9L136.6 155.0L140.6 151.2L144.7 147.7L148.8 144.5L152.9 141.7L157.0 139.2L161.1 137.0L165.3 135.2L169.5 133.7L173.7 132.5L177.9 131.7L182.1 131.2L186.3 131.0L190.5 131.2L194.7 131.4L199.0 131.7L203.2 131.9L207.4 132.2L211.6 132.4L215.8 132.7L220.0 133.0L224.2 133.2L228.5 133.5L232.7 133.7L236.9 134.0L241.1 134.2L245.3 134.5L249.5 134.7L253.7 135.0L257.9 135.3L262.2 135.5L266.4 135.8L270.6 136.0L274.8 136.3L279.0 136.5L283.2 136.8L287.4 137.1L291.7 137.3L295.9 137.6L300.1 137.8L304.3 138.1L308.5 138.3L312.7 138.6L316.9 138.8L321.1 139.1L325.4 139.4L329.6 139.6L333.8 139.9L338.0 140.1"/><path class="rl " d="M22.0 211.3L26.2 211.5L30.4 211.8L34.6 212.0L38.9 212.3L43.1 212.5L47.3 212.8L51.5 213.1L55.7 213.3L59.9 213.6L64.1 213.8L68.3 214.1L72.6 214.3L76.8 214.6L80.8 211.0L84.8 207.0L88.8 203.0L92.8 199.0L96.7 195.0L100.7 191.0L104.7 187.0L108.7 183.0L112.7 179.0L116.7 175.0L120.7 171.0L124.7 166.9L128.7 162.9L132.6 158.9L136.6 155.0L140.6 151.2L144.7 147.7L148.8 144.5L152.9 141.7L157.0 139.2L161.1 137.0L165.3 135.2L169.5 133.7L173.7 132.5L177.9 131.7L182.1 131.2L186.3 131.0L190.5 131.2L194.7 131.4L199.0 131.7L203.2 131.9L207.4 132.2L211.6 132.4L215.8 132.7L220.0 133.0L224.2 133.2L228.5 133.5L232.7 133.7L236.9 134.0L241.1 134.2L245.3 134.5L249.5 134.7L253.7 135.0L257.9 135.3L262.2 135.5L266.4 135.8L270.6 136.0L274.8 136.3L279.0 136.5L283.2 136.8L287.4 137.1L291.7 137.3L295.9 137.6L300.1 137.8L304.3 138.1L308.5 138.3L312.7 138.6L316.9 138.8L321.1 139.1L325.4 139.4L329.6 139.6L333.8 139.9L338.0 140.1"/><path class="in " d="M22.0 211.3L26.2 211.5L30.4 211.8L34.6 212.0L38.9 212.3L43.1 212.5L47.3 212.8L51.5 213.1L55.7 213.3L59.9 213.6L64.1 213.8L68.3 214.1L72.6 214.3L76.8 214.6L80.8 211.0L84.8 207.0L88.8 203.0L92.8 199.0L96.7 195.0L100.7 191.0L104.7 187.0L108.7 183.0L112.7 179.0L116.7 175.0L120.7 171.0L124.7 166.9L128.7 162.9L132.6 158.9L136.6 155.0L140.6 151.2L144.7 147.7L148.8 144.5L152.9 141.7L157.0 139.2L161.1 137.0L165.3 135.2L169.5 133.7L173.7 132.5L177.9 131.7L182.1 131.2L186.3 131.0L190.5 131.2L194.7 131.4L199.0 131.7L203.2 131.9L207.4 132.2L211.6 132.4L215.8 132.7L220.0 133.0L224.2 133.2L228.5 133.5L232.7 133.7L236.9 134.0L241.1 134.2L245.3 134.5L249.5 134.7L253.7 135.0L257.9 135.3L262.2 135.5L266.4 135.8L270.6 136.0L274.8 136.3L279.0 136.5L283.2 136.8L287.4 137.1L291.7 137.3L295.9 137.6L300.1 137.8L304.3 138.1L308.5 138.3L312.7 138.6L316.9 138.8L321.1 139.1L325.4 139.4L329.6 139.6L333.8 139.9L338.0 140.1"/><path class="sl " d="M338.0 140.1L333.8 139.9L329.6 139.6L325.4 139.4L321.2 139.1L317.0 138.9L312.8 138.6L308.6 138.3L304.5 138.1L300.3 137.8L296.1 137.6L291.9 137.3L287.7 137.1L283.5 136.8L279.5 133.0L275.6 128.5L271.7 124.1L267.8 119.6L263.9 115.1L260.0 110.7L256.1 106.2L252.2 101.7L248.2 97.3L244.3 92.8L240.4 88.4L236.5 83.9L232.6 79.4L228.7 75.0L224.8 70.5L220.8 66.2L216.9 62.2L212.9 58.5L208.8 55.2L204.8 52.1L200.7 49.4L196.6 47.1L192.4 45.0L188.3 43.3L184.1 41.9L179.9 40.8L175.7 40.1L171.5 39.6L167.4 39.4L163.2 39.1L159.0 38.9L154.8 38.6L150.6 38.4L146.4 38.1L142.2 37.9L138.0 37.6L133.8 37.3L129.6 37.1L125.4 37.0L121.2 37.2L117.0 37.8L112.8 38.7L108.7 39.9L104.5 41.4"/><path class="rl " d="M338.0 140.1L333.8 139.9L329.6 139.6L325.4 139.4L321.2 139.1L317.0 138.9L312.8 138.6L308.6 138.3L304.5 138.1L300.3 137.8L296.1 137.6L291.9 137.3L287.7 137.1L283.5 136.8L279.5 133.0L275.6 128.5L271.7 124.1L267.8 119.6L263.9 115.1L260.0 110.7L256.1 106.2L252.2 101.7L248.2 97.3L244.3 92.8L240.4 88.4L236.5 83.9L232.6 79.4L228.7 75.0L224.8 70.5L220.8 66.2L216.9 62.2L212.9 58.5L208.8 55.2L204.8 52.1L200.7 49.4L196.6 47.1L192.4 45.0L188.3 43.3L184.1 41.9L179.9 40.8L175.7 40.1L171.5 39.6L167.4 39.4L163.2 39.1L159.0 38.9L154.8 38.6L150.6 38.4L146.4 38.1L142.2 37.9L138.0 37.6L133.8 37.3L129.6 37.1L125.4 37.0L121.2 37.2L117.0 37.8L112.8 38.7L108.7 39.9L104.5 41.4"/><path class="in " d="M338.0 140.1L333.8 139.9L329.6 139.6L325.4 139.4L321.2 139.1L317.0 138.9L312.8 138.6L308.6 138.3L304.5 138.1L300.3 137.8L296.1 137.6L291.9 137.3L287.7 137.1L283.5 136.8L279.5 133.0L275.6 128.5L271.7 124.1L267.8 119.6L263.9 115.1L260.0 110.7L256.1 106.2L252.2 101.7L248.2 97.3L244.3 92.8L240.4 88.4L236.5 83.9L232.6 79.4L228.7 75.0L224.8 70.5L220.8 66.2L216.9 62.2L212.9 58.5L208.8 55.2L204.8 52.1L200.7 49.4L196.6 47.1L192.4 45.0L188.3 43.3L184.1 41.9L179.9 40.8L175.7 40.1L171.5 39.6L167.4 39.4L163.2 39.1L159.0 38.9L154.8 38.6L150.6 38.4L146.4 38.1L142.2 37.9L138.0 37.6L133.8 37.3L129.6 37.1L125.4 37.0L121.2 37.2L117.0 37.8L112.8 38.7L108.7 39.9L104.5 41.4"/>
+            <rect class="stop" x="17" y="206.3" width="10" height="10"/><rect class="stop" x="333" y="135.1" width="10" height="10"/>
+            <g class="tr slow" style="offset-path: path('M260.8 211.3L256.7 213.2L252.5 215.1L248.4 216.8L244.2 218.4L240.0 219.7L235.9 220.8L231.7 221.7L227.5 222.4L223.3 222.8L219.1 223.0L214.9 223.0L210.7 222.7L206.5 222.5L202.3 222.2L198.1 222.0L193.9 221.7L189.7 221.5L185.5 221.2L181.4 221.0L177.2 220.7L173.0 220.4L168.8 220.2L164.6 219.9L160.4 219.7L156.2 219.4L152.0 219.2L147.8 218.9L143.6 218.7L139.4 218.4L135.2 218.2L131.0 217.9L126.8 217.6L122.6 217.4L118.5 217.1L114.3 216.9L110.1 216.6L105.9 216.4L101.7 216.1L97.5 215.9L93.3 215.6L89.1 215.3L84.9 215.1L80.7 214.8L76.5 214.6L72.3 214.3L68.1 214.1L63.9 213.8L59.7 213.6L55.5 213.3L51.4 213.1L47.2 212.8L43.0 212.5L38.8 212.3L34.6 212.0L30.4 211.8L26.2 211.5L22.0 211.3L22.0 211.3L26.2 211.5L30.4 211.8L34.6 212.0L38.9 212.3L43.1 212.5L47.3 212.8L51.5 213.1L55.7 213.3L59.9 213.6L64.1 213.8L68.3 214.1L72.6 214.3L76.8 214.6L80.8 211.0L84.8 207.0L88.8 203.0L92.8 199.0L96.7 195.0L100.7 191.0L104.7 187.0L108.7 183.0L112.7 179.0L116.7 175.0L120.7 171.0L124.7 166.9L128.7 162.9L132.6 158.9L136.6 155.0L140.6 151.2L144.7 147.7L148.8 144.5L152.9 141.7L157.0 139.2L161.1 137.0L165.3 135.2L169.5 133.7L173.7 132.5L177.9 131.7L182.1 131.2L186.3 131.0L190.5 131.2L194.7 131.4L199.0 131.7L203.2 131.9L207.4 132.2L211.6 132.4L215.8 132.7L220.0 133.0L224.2 133.2L228.5 133.5L232.7 133.7L236.9 134.0L241.1 134.2L245.3 134.5L249.5 134.7L253.7 135.0L257.9 135.3L262.2 135.5L266.4 135.8L270.6 136.0L274.8 136.3L279.0 136.5L283.2 136.8L287.4 137.1L291.7 137.3L295.9 137.6L300.1 137.8L304.3 138.1L308.5 138.3L312.7 138.6L316.9 138.8L321.1 139.1L325.4 139.4L329.6 139.6L333.8 139.9L338.0 140.1L338.0 140.1L333.8 139.9L329.6 139.6L325.4 139.4L321.2 139.1L317.0 138.9L312.8 138.6L308.6 138.3L304.5 138.1L300.3 137.8L296.1 137.6L291.9 137.3L287.7 137.1L283.5 136.8L279.5 133.0L275.6 128.5L271.7 124.1L267.8 119.6L263.9 115.1L260.0 110.7L256.1 106.2L252.2 101.7L248.2 97.3L244.3 92.8L240.4 88.4L236.5 83.9L232.6 79.4L228.7 75.0L224.8 70.5L220.8 66.2L216.9 62.2L212.9 58.5L208.8 55.2L204.8 52.1L200.7 49.4L196.6 47.1L192.4 45.0L188.3 43.3L184.1 41.9L179.9 40.8L175.7 40.1L171.5 39.6L167.4 39.4L163.2 39.1L159.0 38.9L154.8 38.6L150.6 38.4L146.4 38.1L142.2 37.9L138.0 37.6L133.8 37.3L129.6 37.1L125.4 37.0L121.2 37.2L117.0 37.8L112.8 38.7L108.7 39.9L104.5 41.4')"><path class="eb" d="M-4.6 -4.9H7.4a4.9 4.9 0 0 1 0 9.8H-4.6z"/><rect class="ec" x="-12.8" y="-6.1" width="9.2" height="12.2" rx="1.6"/><circle class="ec" cx="8" r="2.1"/><circle class="ef" cx="2.6" r="1.6"/></g>
+          </svg>
+          <figcaption><b>A reverse.</b> Forward into a dead end, back up a second leg, forward again higher up.<sup><a href="#s8">8</a></sup> The railway has six, and its steepest stretch is in them.<sup><a href="#s1">1</a>, <a href="#s4">4</a></sup> Drawn three times wider than it is, to part the legs.</figcaption>
+        </figure>
+      </div>
+      <p class="lab hint">These are the model’s own plans. Press or point at one and the train runs it.</p>
+    </article>
+    <article class="chap" aria-labelledby="c-kurseong">
+      <div class="chap-b">
+        <p class="lab where"><b>Kurseong</b> 1,483 m · km 57 · the place of white orchids</p>
+        <p class="chap-y" aria-hidden="true">1885</p>
+        <h3 id="c-kurseong">Tea down, rice up.</h3>
+        <p class="tale">Down came tea, potatoes and fresh vegetables. Up went rice, flour, coal, oil and stores for the tea gardens.<sup><a href="#s8">8</a></sup> Tea was growing here before the railway, and a gazetteer of 1907 says that without it Darjeeling would have waited long for a line.<sup><a href="#s7">7</a></sup></p>
+        <p class="acts2"><a class="btn go" href="#ride" data-jump="3">Ride to Kurseong</a></p>
+      </div>
+      <div class="chap-s">
+        <figure class="snap" style="--w:420px">
+          <a class="snap-a" href="https://www.flickr.com/photos/whatsthatpicture/2993564682/" target="_blank" rel="noopener"><img src="img/then/kurseong-1900.jpg" width="801" height="799" loading="lazy" decoding="async" alt="A lantern slide of about 1900. A two-storey wooden shop front with a fretwork verandah. Its sign reads Hurdeo Dass and Sri Lall, Bankers and Merchants, Kurseong. Women and children sit on the steps, and a porter rests beside his basket."><span class="snap-y" aria-hidden="true">c. 1900</span><span class="snap-go out">On Flickr<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.4 2H8v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <figcaption>A shop in Kurseong. A lantern slide of about 1900, photographer unknown.<sup><a href="#s31">31</a></sup> Collection of James Morley, on <a href="https://www.flickr.com/photos/whatsthatpicture/2993564682/" rel="noopener">Flickr</a>, marked public domain.</figcaption>
+        </figure>
+        <p class="swap plate" tabindex="0"><span class="sw"><b>3.9 million lb</b><i class="lab">of tea made in the district, 1874</i></span><span class="sw-t" aria-hidden="true"></span><span class="sw"><b>9.1 million lb</b><i class="lab">1885, four years after the line opened<sup><a href="#s7">7</a></sup></i></span></p>
+      </div>
+    </article>
+    <article class="chap" aria-labelledby="c-ghum">
+      <div class="chap-b">
+        <p class="lab where"><b>Ghum</b> 2,258 m · km 81 · said to mean the bend of the hill</p>
+        <p class="chap-y" aria-hidden="true">1899</p>
+        <h3 id="c-ghum">Washed out, and laid again.</h3>
+        <p class="tale">In July 1890 nearly 800 feet of road and line went down the hill at Pagla Jhora, between Gayabari and Kurseong.<sup><a href="#s21">21</a>, <a href="#s26">26</a></sup> In September 1899 a storm left rails “hanging in mid-air over gaping chasms”.<sup><a href="#s7">7</a></sup> A landslide took Pagla Jhora again in June 2010, and the full line was not back until 2015.<sup><a href="#s20">20</a>, <a href="#s26">26</a></sup></p>
+        <p class="acts2"><a class="btn go" href="#ride" data-jump="4">Ride to Ghum</a><a class="btn" href="?at=2760#ride" data-at="2760" data-look="unfold">Unfold the loop at Batasia</a></p>
+      </div>
+      <div class="chap-s">
+        <figure class="snap" style="--w:400px">
+          <a class="snap-a" href="https://www.loc.gov/pictures/item/2004707390/" target="_blank" rel="noopener"><img src="img/then/ghum-1895.jpg" width="438" height="364" loading="lazy" decoding="async" alt="A photograph of 1895, taken from above. A station building with a long canopy stands under a cut hillside. Carts, timber and people fill the yard in front of it."><span class="snap-y" aria-hidden="true">1895</span><span class="snap-go out">At the Library of Congress<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.4 2H8v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <figcaption>The station at Ghum. William Henry Jackson, 1895. <a href="https://www.loc.gov/pictures/item/2004707390/" rel="noopener">Library of Congress</a>.<sup><a href="#s30">30</a></sup></figcaption>
+        </figure>
+        <p class="swap plate" tabindex="0"><span class="sw"><b>231 days</b><i class="lab">the through line was cut, 1995</i></span><span class="sw-t" aria-hidden="true"></span><span class="sw"><b>59 days</b><i class="lab">1997<sup><a href="#s4">4</a></sup></i></span></p>
+      </div>
+    </article>
+    <article class="chap" aria-labelledby="c-darjeeling">
+      <div class="chap-b">
+        <p class="lab where"><b>Darjeeling</b> 2,076 m · km 88 · the place of the dorje, the thunderbolt</p>
+        <p class="chap-y" aria-hidden="true">1999</p>
+        <h3 id="c-darjeeling">It counts because it runs.</h3>
+        <p class="tale">In December 1999 the line went on the World Heritage list, the second railway there after Semmering in Austria, by the railway’s count.<sup><a href="#s2">2</a>, <a href="#s23">23</a>, <a href="#s27">27</a></sup> The advisers’ report says its significance “lies in its continuing use as a working railway”.<sup><a href="#s3">3</a></sup></p>
+        <p class="acts2"><a class="btn go" href="#ride" data-jump="5">Ride to Darjeeling</a></p>
+      </div>
+      <div class="chap-s">
+        <figure class="snap">
+          <a class="snap-a" href="https://archive.org/details/bengalassambehar00playuoft" target="_blank" rel="noopener"><img src="img/then/darjeeling-1917.jpg" width="874" height="522" loading="lazy" decoding="async" alt="A photograph printed in 1917. A long station with a brick upper storey, dormer windows and a row of small gabled canopies along the platform. Conifers stand on the hill behind."><span class="snap-y" aria-hidden="true">1917</span><span class="snap-go out">At the Internet Archive<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.4 2H8v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          <figcaption>Darjeeling station. M. Sain, printed in 1917.<sup><a href="#s32">32</a></sup> Scan of the University of Toronto’s copy, <a href="https://archive.org/details/bengalassambehar00playuoft" rel="noopener">Internet Archive</a>, marked not in copyright.</figcaption>
+        </figure>
+        <p class="swap plate" tabindex="0"><span class="sw"><b>183,000</b><i class="lab">passengers, year to March 2025</i></span><span class="sw-t" aria-hidden="true"></span><span class="sw"><b>215,000</b><i class="lab">year to March 2026<sup><a href="#s28">28</a></sup></i></span></p>
+      </div>
+    </article>
+  </div>
+  <p class="lab hint">Heights and distances are the stations’ own.<sup><a href="#s5">5</a>, <a href="#s6">6</a>, <a href="#s7">7</a></sup> Each photograph opens at the collection that holds it, or stands the model beside it.</p>
+</section>
+
+<div class="track" aria-hidden="true"></div>
+<section class="sec" aria-labelledby="h-engine">
+  <p class="lab">The engine</p>
+  <h2 id="h-engine">B class. Four wheels, a saddle tank, five crew.</h2>
+  <div class="cols">
+    <p>Thirty-four were built from 1889, and thirteen were still at work in 2019.<sup><a href="#s11">11</a>, <a href="#s12">12</a></sup> The crew is a driver, a fireman, a coal breaker on top of the bunker, and two sandmen at the front who sand the rails when the wheels slip.<sup><a href="#s9">9</a></sup> The engines have been blue since the 1960s.<sup><a href="#s9">9</a>, <a href="#s11">11</a></sup></p>
+    <div class="beats" tabindex="0">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><g class="wheel"><circle cx="60" cy="60" r="46"/><path d="M60 14V106M14 60H106M27.5 27.5L92.5 92.5M92.5 27.5L27.5 92.5"/><rect x="53" y="20" width="14" height="14"/></g><rect class="hub" x="52" y="52" width="16" height="16"/></svg>
+      <p><span class="four"><i></i><i></i><i></i><i></i></span>A two-cylinder engine exhausts four times for each turn of its wheels.<sup><a href="#s13">13</a></sup> The model’s does the same. Listen as she starts away.</p>
+    </div>
+  </div>
+</section>
+
+<div class="track" aria-hidden="true"></div>
+<section class="sec" aria-labelledby="h-true">
+  <p class="lab">The model and the railway</p>
+  <h2 id="h-true">What is the railway’s, and what is the model’s.</h2>
+  <table class="pairs">
+    <thead><tr><th scope="col"></th><th scope="col" class="lab">The model</th><th scope="col" class="lab">The railway</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" class="lab">Length</th><td>3.2 km</td><td>88 km<sup><a href="#s2">2</a></sup></td></tr>
+      <tr><th scope="row" class="lab">Stations</th><td>6</td><td>13<sup><a href="#s1">1</a></sup></td></tr>
+      <tr><th scope="row" class="lab">Loops</th><td>2</td><td>3<sup><a href="#s1">1</a></sup></td></tr>
+      <tr><th scope="row" class="lab">Reverses</th><td>1</td><td>6<sup><a href="#s1">1</a></sup></td></tr>
+    </tbody>
+  </table>
+  <ul class="notes">
+    <li>The heights and distances on this page are the railway’s, read between the stations either side of the train. The curves and slopes are the model’s.</li>
+    <li>Here steam takes the whole climb. On the railway, steam still runs every day between Darjeeling and Ghum, and the daily train up from the plains is a diesel.<sup><a href="#s16">16</a>, <a href="#s19">19</a></sup></li>
+    <li>The whistle is ours. We found no source that describes the real one.</li>
+    <li>Ghoom is a study by Behind the Familiar. It is not the railway’s own site.</li>
+  </ul>
+</section>
+
+<div class="track" aria-hidden="true"></div>
+<section class="sec by" aria-label="Made by Behind the Familiar">
+  <a class="back" href="https://www.youtube.com/@BehindTheFamiliarFilms" target="_blank" rel="noopener">
+    <span class="lab">Made by</span>
+    <span class="back-n">Behind the Familiar</span>
+    <span class="back-l">Why it’s designed that way</span>
+    <span class="back-go">The films, on YouTube<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8L8 2M3.4 2H8v4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+</section>
+
+<div class="track" aria-hidden="true"></div>
+<section class="sec srcs" aria-labelledby="h-src">
+  <p class="lab" id="h-src">Sources</p>
+  <ol>
+    <li id="s1"><a href="https://commons.wikimedia.org/wiki/File:DHR_-_Ghum.jpg" rel="noopener">The railway’s information board at Ghum station, photographed</a>: gauge, opening dates, loops and reverses, thirteen stations, the World Heritage date, “Highest Railway Station in India”, the name.</li>
+    <li id="s2"><a href="https://whc.unesco.org/en/list/944/" rel="noopener">UNESCO World Heritage Centre, Mountain Railways of India</a>: length, listing.</li>
+    <li id="s3"><a href="https://whc.unesco.org/archive/advisory_body_evaluation/944.pdf" rel="noopener">ICOMOS, advisory evaluation, 1999</a>: how much of the line is curved, why it counts as a working railway.</li>
+    <li id="s4"><a href="https://whc.unesco.org/uploads/nominations/944ter.pdf" rel="noopener">Indian Railways’ nomination text</a>: the steepest gradient and where it is, three loops and six reverses, the days the line was cut in 1995 and 1997.</li>
+    <li id="s5"><a href="https://commons.wikimedia.org/wiki/File:Sign_at_Ghum_railway_station.jpg" rel="noopener">The stations’ own name boards, photographed</a>: heights, printed in feet and turned into metres here.</li>
+    <li id="s6"><a href="https://www.irctctourism.com/gallery/Darjeeling.html" rel="noopener">IRCTC, Darjeeling Himalayan Railway</a>: distances from New Jalpaiguri.</li>
+    <li id="s7"><a href="https://archive.org/details/in.ernet.dli.2015.55889" rel="noopener">O’Malley, Bengal District Gazetteers: Darjeeling, 1907</a>: what the place names mean, tea and how much was made, the toy trees, the storm of 1899, where the sal stops.</li>
+    <li id="s8"><a href="https://archive.org/details/dli.pahar.2123" rel="noopener">Darjeeling and its Mountain Railway, 1921</a>: no tunnels, how a loop and a reverse work, the elephants at Sukna, the view at Batasia, Prestage, what the line carried, the sal forest.</li>
+    <li id="s9"><a href="https://artsandculture.google.com/story/the-iconic-steam-locomotives-of-the-darjeeling-himalayan-railway/5gUhwHBKgPprIQ" rel="noopener">Darjeeling Himalayan Railway Society, on Google Arts &amp; Culture</a>: the crew, the livery, lunch at Tindharia.</li>
+    <li id="s10"><a href="https://www.darjeelingtours.co.uk/dhr-route-and-locos.html" rel="noopener">Darjeeling Tours, route and locomotives</a>: the bazaar at Kurseong.</li>
+    <li id="s11"><a href="https://en.wikipedia.org/wiki/DHR_B_Class" rel="noopener">Wikipedia, DHR B Class and Darjeeling Himalayan Railway</a>: the engines, Batasia Loop’s date.</li>
+    <li id="s12"><a href="https://whc.unesco.org/document/187826" rel="noopener">UNESCO, report of the 2019 mission</a>: thirteen steam engines.</li>
+    <li id="s13"><a href="https://www.trains.com/trn/train-basics/ask-trains/spacing-of-steam-chuffs/" rel="noopener">Trains magazine, Spacing of steam “chuffs”</a>: four exhaust beats to a turn of the wheels.</li>
+    <li id="s14"><a href="https://darjeeling.gov.in/tourist-place/batasia-loop/" rel="noopener">Darjeeling district, Batasia Loop</a>: the memorial.</li>
+    <li id="s15"><a href="https://fsi.nic.in/inventory_report/WestBengal/Results%20of%20Plantation%20inventory%20in%20Darjeeling%20and%20kalimpong%20.pdf" rel="noopener">Forest Survey of India, plantation inventory</a>: cryptomeria near Ghum from 1869.</li>
+    <li id="s16"><a href="https://offbeatpeak.com/destination/darjeeling-himalayan-railway-toy-train-guide/" rel="noopener">Off Beat Peak, toy train guide, 2026</a>: the journey time, diesel on the daily train.</li>
+    <li id="s17"><a href="https://dsal.uchicago.edu/cgi-bin/app/platts_query.py?qs=ghumna&amp;searchhws=yes&amp;matchtype=default" rel="noopener">Platts and McGregor, Hindi dictionaries, Digital South Asia Library</a>: ghoomna.</li>
+    <li id="s18"><a href="https://commons.wikimedia.org/wiki/File:Diamond_roundel_signage_in_Ghum_railway_station.jpg" rel="noopener">A roundel at Ghum station reading GHOOM, photographed</a>: the spelling.</li>
+    <li id="s19"><a href="https://whc.unesco.org/document/218295" rel="noopener">Government of India to UNESCO, 2024</a>: steam runs daily.</li>
+    <li id="s20"><a href="https://dhrs.org/page16.html" rel="noopener">Darjeeling Himalayan Railway Society, A Brief History</a>: four loops and four reverses built in 1882 between Sukna and Gayabari, the daily train back in 2015.</li>
+    <li id="s21"><a href="https://archive.org/details/darjeelinghimal00unkngoog" rel="noopener">The Darjeeling Himalayan Railway: Illustrated Guide for Tourists, 1896</a>: why the loops and reverses were built, the journey before the line, the tramway scheme and its cost, Pagla Jhora in 1890; the photograph of the forest near Sukna, by Fred. Ahrle. Not in copyright.</li>
+    <li id="s22"><a href="https://hdl.handle.net/10934/RM0001.COLLECT.250677" rel="noopener">Rijksmuseum, Amsterdam, RP-F-F00530</a>: the photograph of the loop below Tindharia, attributed to Samuel Bourne and dated 1881 to 1890. Public domain.</li>
+    <li id="s23"><a href="https://dhr.indianrailways.gov.in/ministry/about-us" rel="noopener">Darjeeling Himalayan Railway, Indian Railways, About us</a>: the price of rice below and above, the railways that would not take on the hills, second railway on the World Heritage list.</li>
+    <li id="s24"><a href="https://archive.org/details/wbsl.1173" rel="noopener">Report on the Administration of Bengal, 1878–79</a>: the tramway company and its capital.</li>
+    <li id="s25"><a href="https://archive.org/details/dli.pahar.2164" rel="noopener">Dozey, A Concise History of the Darjeeling District since 1835, 1922</a>: the slope between Ghum and Darjeeling, and what the loop at Batasia was to make it.</li>
+    <li id="s26"><a href="https://www.indiatvnews.com/news/india/toy-train-to-resume-service-from-siliguri-darjeeling-from-dec-25-45458.html" rel="noopener">Press Trust of India, December 2014</a>: the landslide at Pagla Jhora in June 2010.</li>
+    <li id="s27"><a href="https://whc.unesco.org/en/list/785" rel="noopener">UNESCO World Heritage Centre, Semmering Railway</a>: listed in 1998.</li>
+    <li id="s28"><a href="https://www.etvbharat.com/en/state/darjeeling-toy-train-smashes-142-year-record-with-best-ever-revenue-and-footfall-enn26040803983" rel="noopener">ETV Bharat, 8 April 2026</a>: passengers in the years to March 2025 and March 2026.</li>
+    <li id="s29"><a href="https://www.loc.gov/pictures/item/2020681465/" rel="noopener">Library of Congress, LC-DIG-stereo-1s26708</a>: “Four reverses on steep mountain railway up to Darjeeling”, a stereo card published by Underwood &amp; Underwood in 1903. No known restrictions on publication.</li>
+    <li id="s30"><a href="https://www.loc.gov/pictures/item/2004707390/" rel="noopener">Library of Congress, LC-D426-563</a>: “Railway station at Ghoom”, William Henry Jackson, 1895. No known restrictions on publication.</li>
+    <li id="s31"><a href="https://www.flickr.com/photos/whatsthatpicture/2993564682/" rel="noopener">James Morley’s collection, on Flickr</a>: “Shop, Kurseong, India c.1900”, a lantern slide, photographer unknown. Marked public domain by its holder.</li>
+    <li id="s32"><a href="https://archive.org/details/bengalassambehar00playuoft" rel="noopener">Playne, Bengal and Assam, Behar and Orissa, 1917</a>: “The Railway Station, Darjeeling”, a photograph by M. Sain of Darjeeling. The University of Toronto’s copy, marked not in copyright.</li>
+  </ol>
+  <p class="colophon">The world, the train, the steam and every sound are drawn and computed in the browser, in code, with three.js r182. No model files, no recorded sound. The photographs are from the collections named beside them. Set in Instrument Serif and Figtree. Made with Claude Fable 5.2, December 2026.</p>
+</section>
+</main>
+<script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('pre')"></script>
+<script type="module" src="js/story.js"></script>
+</body>
+</html>
